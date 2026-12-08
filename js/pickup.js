@@ -53,6 +53,13 @@
     return new Date(desired + offset);
   }
 
+  /** TEMP solo 8–9/12/2026: mar aperto, mer chiuso. Poi di nuovo orari normali. */
+  function windowsForDate(ymd, weekday, hours) {
+    if (ymd === "2026-12-08") return [{ open: "18:30", close: "23:00" }];
+    if (ymd === "2026-12-09") return [];
+    return hours[weekday] || [];
+  }
+
   function buildSlots(settings, daysAhead) {
     var timeZone = settings.timezone || "Europe/Rome";
     var slotMinutes = settings.slot_minutes || 15;
@@ -67,7 +74,7 @@
       var cursor = new Date(now.getTime() + day * 24 * 60 * 60 * 1000);
       var ymd = zonedYmd(cursor, timeZone);
       var weekday = String(weekdayIndex(cursor, timeZone));
-      var windows = hours[weekday] || [];
+      var windows = windowsForDate(ymd, weekday, hours);
       windows.forEach(function (windowHours) {
         var start = toMinutes(windowHours.open);
         var end = toMinutes(windowHours.close);
@@ -88,11 +95,15 @@
     return slots;
   }
 
-  /** Mercoledì (3), sabato (6) — oggi in Europe/Rome.
-   *  TEMP 8/12: martedì aperto, mercoledì chiuso. Domenica resta aperta. */
+  /** Orari normali: mar/sab chiusi. TEMP 8/12 aperto, 9/12 (mer) chiuso. */
   function isClosedOrderingDay(date, timeZone) {
-    var day = weekdayIndex(date || new Date(), timeZone || "Europe/Rome");
-    return day === 3 || day === 6;
+    var tz = timeZone || "Europe/Rome";
+    var when = date || new Date();
+    var ymd = zonedYmd(when, tz);
+    if (ymd === "2026-12-08") return false;
+    if (ymd === "2026-12-09") return true;
+    var day = weekdayIndex(when, tz);
+    return day === 2 || day === 6;
   }
 
   global.SmashUpPickup = {

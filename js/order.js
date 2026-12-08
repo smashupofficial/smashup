@@ -202,8 +202,8 @@
       var opt = document.createElement("option");
       opt.value = "";
       opt.textContent = SmashUpLang.t(
-        "No slots now — online orders: Mon, Wed, Thu, Fri 18:30–23:00",
-        "Nessuno slot ora — ordini online: lun, mer, gio, ven 18:30–23:00"
+        "No slots now — online orders: Sun, Mon, Wed, Thu, Fri 18:30–23:00",
+        "Nessuno slot ora — ordini online: dom, lun, mer, gio, ven 18:30–23:00"
       );
       select.appendChild(opt);
     }
@@ -211,8 +211,8 @@
 
   function closedDayMessage() {
     return SmashUpLang.t(
-      "Wednesday and Saturday: online payment is not available. Pickup days are Sun, Mon, Tue, Thu, Fri · 18:30–23:00.",
-      "Mercoledì e sabato non è possibile pagare online. I giorni di ritiro sono dom, lun, mar, gio, ven · 18:30–23:00."
+      "Online payment is not available today. This week only: closed Wednesday. From next week: closed Tue & Sat · open Sun, Mon, Wed, Thu, Fri · 18:30–23:00.",
+      "Oggi non è possibile pagare online. Solo questa settimana: chiuso mercoledì. Dalla prossima: chiuso mar e sab · aperto dom, lun, mer, gio, ven · 18:30–23:00."
     );
   }
 
