@@ -211,8 +211,8 @@
 
   function closedDayMessage() {
     return SmashUpLang.t(
-      "Tuesday and Saturday: online payment is not available. Pickup days are Sun, Mon, Wed, Thu, Fri · 18:30–23:00.",
-      "Martedì e sabato non è possibile pagare online. I giorni di ritiro sono dom, lun, mer, gio, ven · 18:30–23:00."
+      "Wednesday and Saturday: online payment is not available. Pickup days are Sun, Mon, Tue, Thu, Fri · 18:30–23:00.",
+      "Mercoledì e sabato non è possibile pagare online. I giorni di ritiro sono dom, lun, mar, gio, ven · 18:30–23:00."
     );
   }
 

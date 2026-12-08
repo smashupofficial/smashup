@@ -5,13 +5,14 @@ window.SMASHUP_FALLBACK_CATALOG = {
     slot_minutes: 15,
     ordering_enabled: false,
     // 0=Dom 1=Lun 2=Mar 3=Mer 4=Gio 5=Ven 6=Sab
-    // Ordini online: lun/mer/gio/ven · 18:30–23:00 (ultimo ritiro 23:00)
+    // Ordini online: dom/lun/mar/gio/ven · 18:30–23:00 (ultimo ritiro 23:00)
     weekday_hours: {
       // TEMP domenica aperta — ripristinare [] quando serve
       "0": [{ open: "18:30", close: "23:00" }],
       "1": [{ open: "18:30", close: "23:00" }],
-      "2": [],
-      "3": [{ open: "18:30", close: "23:00" }],
+      // TEMP 8/12: martedì aperto, mercoledì chiuso
+      "2": [{ open: "18:30", close: "23:00" }],
+      "3": [],
       "4": [{ open: "18:30", close: "23:00" }],
       "5": [{ open: "18:30", close: "23:00" }],
       "6": []

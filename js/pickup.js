@@ -88,11 +88,11 @@
     return slots;
   }
 
-  /** Martedì (2), sabato (6), domenica (0) — oggi in Europe/Rome.
-   *  TEMP: domenica sbloccata (solo mar/sab chiusi). Ripristinare day === 0 quando serve. */
+  /** Mercoledì (3), sabato (6) — oggi in Europe/Rome.
+   *  TEMP 8/12: martedì aperto, mercoledì chiuso. Domenica resta aperta. */
   function isClosedOrderingDay(date, timeZone) {
     var day = weekdayIndex(date || new Date(), timeZone || "Europe/Rome");
-    return day === 2 || day === 6;
+    return day === 3 || day === 6;
   }
 
   global.SmashUpPickup = {
