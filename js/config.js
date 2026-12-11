@@ -9,6 +9,10 @@ window.SMASHUP_CONFIG = {
   publicPhoneTel: "+393793544623",
   publicEmail: "info@smashupburgers.it",
   staffEmail: "info@smashupburgers.it",
+  mapsUrl: "https://maps.app.goo.gl/ZL71VnSxvHx5mgRY9",
+  instagramUrl: "https://www.instagram.com/smashupmartina",
+  whatsappUrl: "https://wa.me/393793544623",
+  telegramUrl: "https://t.me/+393793544623",
   stripePublishableKey: "pk_live_51UOxxzQrZzsglNUM3Vzd99opBxypEDMojlYLzjpKoc7Iq3jKhMCBJwG5h4HDFTmYXt5CzitzY90APF97bM5unk3N0016kvP2SM"
 };
 
