@@ -54,49 +54,20 @@
     }
 
     body {
-      position: relative;
-      isolation: isolate;
       background-color: #121212;
-      background-image: url("bg-anthracite.jpg");
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
-      background-repeat: no-repeat;
+      background-image:
+        url("flash-tl.png"),
+        url("flash-br.png"),
+        url("bg-anthracite.jpg");
+      background-repeat: no-repeat, no-repeat, no-repeat;
+      background-position: left -2% top -1%, right -2% bottom -1%, center;
+      background-size: min(34vw, 280px) auto, min(34vw, 280px) auto, cover;
+      background-attachment: fixed, fixed, fixed;
       color: #f0ead8;
       font-family: 'Inter', sans-serif;
       min-height: 100vh;
       padding-bottom: 3rem;
       overflow-x: hidden;
-    }
-
-    /* Fulmini dorati sempre visibili (anche su mobile) */
-    body::before,
-    body::after {
-      content: "";
-      position: fixed;
-      z-index: -1;
-      pointer-events: none;
-      background-repeat: no-repeat;
-      background-size: contain;
-      opacity: 0.92;
-    }
-
-    body::before {
-      top: -2%;
-      left: -4%;
-      width: min(34vw, 280px);
-      height: min(28vw, 230px);
-      background-image: url("flash-tl.png");
-      background-position: top left;
-    }
-
-    body::after {
-      right: -4%;
-      bottom: -2%;
-      width: min(34vw, 280px);
-      height: min(28vw, 230px);
-      background-image: url("flash-br.png");
-      background-position: bottom right;
     }
 
 
@@ -708,41 +679,18 @@
     ========================= */
 
     @media (max-width: 900px) {
-      body::before {
-        width: min(42vw, 200px);
-        height: min(34vw, 170px);
-        opacity: 0.88;
-      }
-
-      body::after {
-        width: min(42vw, 200px);
-        height: min(34vw, 170px);
-        opacity: 0.88;
+      body {
+        background-size: min(42vw, 200px) auto, min(42vw, 200px) auto, cover;
+        background-position: left -1% top 0, right -1% bottom 2%, center;
       }
     }
 
     @media (max-width: 480px) {
 
       body {
-        background-attachment: scroll;
-        background-position: center top;
-        background-size: cover;
-      }
-
-      body::before {
-        top: 0;
-        left: -6%;
-        width: 132px;
-        height: 108px;
-        opacity: 0.85;
-      }
-
-      body::after {
-        right: -6%;
-        bottom: 4%;
-        width: 132px;
-        height: 108px;
-        opacity: 0.8;
+        background-attachment: scroll, scroll, scroll;
+        background-size: 128px auto, 128px auto, cover;
+        background-position: left -8px top 0, right -8px bottom 24px, center top;
       }
 
       .hero {
