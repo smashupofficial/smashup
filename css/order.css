@@ -406,8 +406,8 @@ footer span { color: #e8a020; }
 @media (max-width: 480px) {
   body {
     background-attachment: scroll, scroll, scroll;
-    background-size: 128px auto, 128px auto, cover;
-    background-position: left -8px top 0, right -8px bottom 24px, center top;
+    background-size: 148px auto, 148px auto, cover;
+    background-position: left 0 top 6px, right 0 bottom 36px, center top;
   }
 
   .wrap { padding-left: 1rem; padding-right: 1rem; }
