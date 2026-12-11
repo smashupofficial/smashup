@@ -54,7 +54,9 @@
     }
 
     body {
-      background-color: #0d0d0d;
+      position: relative;
+      isolation: isolate;
+      background-color: #121212;
       background-image: url("bg-anthracite.jpg");
       background-size: cover;
       background-position: center;
@@ -64,6 +66,37 @@
       font-family: 'Inter', sans-serif;
       min-height: 100vh;
       padding-bottom: 3rem;
+      overflow-x: hidden;
+    }
+
+    /* Fulmini dorati sempre visibili (anche su mobile) */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      pointer-events: none;
+      background-repeat: no-repeat;
+      background-size: contain;
+      opacity: 0.92;
+    }
+
+    body::before {
+      top: -2%;
+      left: -4%;
+      width: min(34vw, 280px);
+      height: min(28vw, 230px);
+      background-image: url("flash-tl.png");
+      background-position: top left;
+    }
+
+    body::after {
+      right: -4%;
+      bottom: -2%;
+      width: min(34vw, 280px);
+      height: min(28vw, 230px);
+      background-image: url("flash-br.png");
+      background-position: bottom right;
     }
 
 
@@ -348,28 +381,60 @@
       display: block;
       text-decoration: none;
       color: inherit;
-      border: 1px solid #33280f;
-      background: linear-gradient(180deg, #1a1408 0%, #121212 100%);
-      padding: 1.15rem 1.1rem 1.2rem;
-      transition: border-color 0.2s, transform 0.15s;
+      border: 1px solid rgba(232, 160, 32, 0.28);
+      border-radius: 12px;
+      background: rgba(16, 16, 16, 0.52);
+      backdrop-filter: blur(14px) saturate(1.05);
+      -webkit-backdrop-filter: blur(14px) saturate(1.05);
+      box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(232, 160, 32, 0.14),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+      padding: 1.2rem 1.15rem 1.25rem;
+      transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
     }
 
     .order-card:hover {
-      border-color: #e8a020;
+      border-color: rgba(232, 160, 32, 0.55);
       transform: translateY(-1px);
+      box-shadow:
+        0 14px 34px rgba(0, 0, 0, 0.34),
+        inset 0 1px 0 rgba(232, 160, 32, 0.22),
+        0 0 18px rgba(232, 160, 32, 0.08);
     }
 
 
     .order-card-badge {
-      display: inline-block;
-      margin-bottom: 0.55rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 0.65rem;
       font-family: 'Oswald', sans-serif;
       font-size: 11px;
-      letter-spacing: 2px;
-      color: #0d0d0d;
-      background: #e8a020;
-      padding: 0.28rem 0.55rem;
+      letter-spacing: 2.2px;
+      color: #e8a020;
+      background: rgba(232, 160, 32, 0.08);
+      border: 1px solid rgba(232, 160, 32, 0.32);
+      border-radius: 6px;
+      padding: 0.32rem 0.65rem 0.32rem 0.55rem;
       text-transform: uppercase;
+    }
+
+    .order-card-badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #e8a020;
+      box-shadow: 0 0 0 0 rgba(232, 160, 32, 0.55);
+      animation: statusPulse 2s ease-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes statusPulse {
+      0% { box-shadow: 0 0 0 0 rgba(232, 160, 32, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(232, 160, 32, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(232, 160, 32, 0); }
     }
 
     .order-card-kicker {
@@ -385,24 +450,24 @@
       font-family: 'Oswald', sans-serif;
       font-size: 22px;
       letter-spacing: 1.5px;
-      color: #f0ead8;
+      color: #f5f0e4;
       margin-bottom: 0.35rem;
     }
 
     .order-card-text {
       font-size: 12px;
       line-height: 1.55;
-      color: #888;
+      color: #c4bcae;
       margin-bottom: 0.85rem;
     }
 
     .order-card-meta {
       font-size: 11px;
       line-height: 1.5;
-      color: #aaa;
+      color: #b8b09a;
       margin-bottom: 1rem;
       padding-top: 0.75rem;
-      border-top: 1px solid #2a2a2a;
+      border-top: 1px solid rgba(232, 160, 32, 0.16);
     }
 
     .order-card-cta {
@@ -414,7 +479,14 @@
       letter-spacing: 2px;
       color: #0d0d0d;
       background: #e8a020;
-      padding: 0.55rem 0.9rem;
+      border: 1px solid rgba(255, 214, 120, 0.35);
+      border-radius: 8px;
+      padding: 0.6rem 1rem;
+      box-shadow: 0 4px 14px rgba(232, 160, 32, 0.22);
+    }
+
+    .order-card:hover .order-card-cta {
+      background: #f0ad2e;
     }
 
     /* =========================
@@ -434,7 +506,7 @@
       font-size: 11px;
       letter-spacing: 5px;
 
-      color: #555;
+      color: #8a8374;
 
       padding: 2rem 0 1rem;
     }
@@ -478,7 +550,7 @@
 
     .item-desc {
       font-size: 11px;
-      color: #666;
+      color: #b0a894;
 
       margin-top: 4px;
 
@@ -490,7 +562,7 @@
 
     .allergens {
       font-size: 9px;
-      color: #444;
+      color: #7a7468;
 
       margin-top: 4px;
 
@@ -560,10 +632,12 @@
 
       padding: 15px;
 
-      background: #121212;
+      background: rgba(14, 14, 14, 0.55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
 
-      border: 1px solid #222;
-      border-radius: 8px;
+      border: 1px solid rgba(232, 160, 32, 0.16);
+      border-radius: 10px;
     }
 
     .allergen-title {
@@ -633,10 +707,42 @@
        MOBILE
     ========================= */
 
+    @media (max-width: 900px) {
+      body::before {
+        width: min(42vw, 200px);
+        height: min(34vw, 170px);
+        opacity: 0.88;
+      }
+
+      body::after {
+        width: min(42vw, 200px);
+        height: min(34vw, 170px);
+        opacity: 0.88;
+      }
+    }
+
     @media (max-width: 480px) {
 
       body {
         background-attachment: scroll;
+        background-position: center top;
+        background-size: cover;
+      }
+
+      body::before {
+        top: 0;
+        left: -6%;
+        width: 132px;
+        height: 108px;
+        opacity: 0.85;
+      }
+
+      body::after {
+        right: -6%;
+        bottom: 4%;
+        width: 132px;
+        height: 108px;
+        opacity: 0.8;
       }
 
       .hero {
@@ -651,13 +757,16 @@
       }
 
       .menu-wrap,
-      .links {
+      .links,
+      .contact-section,
+      .order-section {
         padding-left: 1rem;
         padding-right: 1rem;
       }
 
       .item-desc {
         max-width: 250px;
+        color: #beb6a4;
       }
 
       .allergen-legend {
