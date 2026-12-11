@@ -54,7 +54,12 @@
     }
 
     body {
-      background: #0d0d0d;
+      background-color: #0d0d0d;
+      background-image: url("bg-anthracite.jpg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
       color: #f0ead8;
       font-family: 'Inter', sans-serif;
       min-height: 100vh;
@@ -629,6 +634,10 @@
     ========================= */
 
     @media (max-width: 480px) {
+
+      body {
+        background-attachment: scroll;
+      }
 
       .hero {
         padding-top: 0.3rem;
