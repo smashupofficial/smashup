@@ -10,14 +10,15 @@ body {
     url("../bg-anthracite.jpg");
   background-repeat: no-repeat, no-repeat, no-repeat;
   background-position: left -2% top -1%, right -2% bottom -1%, center;
-  background-size: min(34vw, 280px) auto, min(34vw, 280px) auto, cover;
+  background-size: min(36vw, 300px) auto, min(36vw, 300px) auto, cover;
   background-attachment: fixed, fixed, fixed;
   color: #f0ead8;
   font-family: "Inter", sans-serif;
   min-height: 100vh;
   padding-bottom: 4rem;
-  overflow-x: hidden;
 }
+
+html { overflow-x: hidden; }
 
 .hero {
   text-align: center;
@@ -406,8 +407,8 @@ footer span { color: #e8a020; }
 @media (max-width: 480px) {
   body {
     background-attachment: scroll, scroll, scroll;
-    background-size: 148px auto, 148px auto, cover;
-    background-position: left 0 top 6px, right 0 bottom 36px, center top;
+    background-size: 168px auto, 168px auto, cover;
+    background-position: left 4px top 10px, right 4px bottom 40px, center top;
   }
 
   .wrap { padding-left: 1rem; padding-right: 1rem; }
