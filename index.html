@@ -474,223 +474,196 @@
       padding: 0 1.2rem;
     }
 
-    .club-poster-wrap {
-      position: relative;
-    }
-
-    .club-poster {
-      position: relative;
-      display: block;
+    .club-card {
+      border: 1px solid var(--club-gold);
       border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--club-gold);
+      background: #0a0a0a;
       box-shadow:
-        0 10px 28px rgba(0, 0, 0, 0.4),
-        0 0 22px rgba(229, 154, 35, 0.14);
+        0 0 0 1px rgba(229, 154, 35, 0.12),
+        0 10px 28px rgba(0, 0, 0, 0.45),
+        0 0 24px rgba(229, 154, 35, 0.1);
+      padding: 1.35rem 1.15rem 1.3rem;
+      text-align: center;
     }
 
-    .club-poster > img {
-      display: block;
-      width: 100%;
-      height: auto;
-      pointer-events: none;
-      user-select: none;
+    .club-card--compact {
+      padding: 1.1rem 1.05rem 1.15rem;
     }
 
-    /* Live countdown covers the static timer in the artwork */
-    .club-cd-overlay {
-      position: absolute;
-      left: 8.2%;
-      right: 8.2%;
-      top: 40.2%;
-      height: 14.2%;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.28em;
-      padding: 0.35em 0.4em 0.4em;
-      border-radius: 0.55em;
-      background: #0b0b0b;
+    .club-brand {
+      font-family: 'Oswald', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 3.2px;
+      color: var(--club-gold);
+      margin-bottom: 0.7rem;
+    }
+
+    .club-brand .club-star {
+      display: inline-block;
+      margin-left: 0.15rem;
+      color: var(--club-gold);
+      font-size: 11px;
+      vertical-align: 1px;
+    }
+
+    .club-headline {
+      font-family: 'Oswald', sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      color: #ffffff;
+      line-height: 1.05;
+      margin-bottom: 0.55rem;
+      text-transform: uppercase;
+    }
+
+    .club-dates {
+      font-family: 'Oswald', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 2.8px;
+      color: var(--club-gold);
+      margin-bottom: 0.55rem;
+      text-transform: uppercase;
+    }
+
+    .club-tagline {
+      font-family: 'Oswald', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      color: #ffffff;
+      margin-bottom: 0.55rem;
+      text-transform: uppercase;
+    }
+
+    .club-copy {
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #cfcfcf;
+      margin: 0 auto 1rem;
+      max-width: 30ch;
+    }
+
+    .club-countdown {
+      margin: 0 0 0.95rem;
+      padding: 0.75rem 0.55rem 0.8rem;
       border: 1px solid var(--club-gold);
-      box-shadow: 0 0 12px rgba(229, 154, 35, 0.22);
-      box-sizing: border-box;
+      border-radius: 10px;
+      background: #050505;
     }
 
-    .club-cd-overlay[hidden] {
+    .club-countdown[hidden],
+    .club-today[hidden] {
       display: none !important;
     }
 
-    .club-cd-label {
+    .club-countdown-label {
       font-family: 'Oswald', sans-serif;
-      font-size: clamp(8px, 2.4vw, 11px);
+      font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.14em;
-      color: #ffffff;
+      letter-spacing: 2.4px;
+      color: var(--club-gold);
+      margin-bottom: 0.55rem;
       text-transform: uppercase;
-      line-height: 1;
     }
 
-    .club-cd-grid {
+    .club-countdown-values {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.35em;
-      width: 100%;
+      gap: 0.4rem;
     }
 
     .club-cd-unit {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 0.28em 0.15em 0.22em;
-      border-radius: 0.35em;
-      border: 1px solid var(--club-gold);
-      background: #050505;
-      box-shadow: 0 0 8px rgba(229, 154, 35, 0.18);
+      padding: 0.45rem 0.2rem 0.4rem;
+      border-radius: 6px;
+      background: #0d0d0d;
+      border: 1px solid rgba(229, 154, 35, 0.55);
     }
 
     .club-cd-unit strong {
+      display: block;
       font-family: 'Oswald', sans-serif;
-      font-size: clamp(14px, 4.2vw, 20px);
+      font-size: 22px;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.5px;
       color: #ffffff;
       line-height: 1;
     }
 
     .club-cd-unit span {
-      margin-top: 0.18em;
+      display: block;
+      margin-top: 0.28rem;
       font-family: 'Oswald', sans-serif;
-      font-size: clamp(7px, 1.9vw, 9px);
+      font-size: 9px;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 1.4px;
       color: var(--club-gold);
       text-transform: uppercase;
+    }
+
+    .club-today {
+      font-family: 'Oswald', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1.6px;
+      color: var(--club-gold);
+      margin: 0 0 0.9rem;
+      text-transform: uppercase;
+    }
+
+    .club-calendar {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 0.38rem;
+      margin: 0 0 1.05rem;
+    }
+
+    .club-day {
+      aspect-ratio: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      border: 1px solid var(--club-gold);
+      background: #0d0d0d;
+      color: #ffffff;
+      font-family: 'Oswald', sans-serif;
       line-height: 1;
     }
 
-    .club-live-banner {
-      position: absolute;
-      left: 8.2%;
-      right: 8.2%;
-      top: 40.2%;
-      height: 14.2%;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.5em;
-      border-radius: 0.55em;
-      background: #0b0b0b;
-      border: 1px solid var(--club-gold);
-      box-shadow: 0 0 14px rgba(229, 154, 35, 0.28);
-      font-family: 'Oswald', sans-serif;
-      font-size: clamp(11px, 3.2vw, 14px);
+    .club-day strong {
+      font-size: 14px;
+      letter-spacing: 0.4px;
       font-weight: 700;
-      letter-spacing: 0.12em;
-      color: var(--club-gold);
-      text-align: center;
-      text-transform: uppercase;
-      box-sizing: border-box;
     }
 
-    .club-live-banner[hidden] {
-      display: none !important;
-    }
-
-    .club-cal-hit {
-      position: absolute;
-      top: 57.8%;
-      width: 9.2%;
-      height: 9.6%;
-      border-radius: 0.4em;
-      pointer-events: none;
-      z-index: 2;
-      box-sizing: border-box;
-    }
-
-    .club-cal-hit.is-today {
-      background: rgba(229, 154, 35, 0.22);
-      border: 1.5px solid var(--club-gold);
-      box-shadow: 0 0 10px rgba(229, 154, 35, 0.45);
-    }
-
-    .club-cal-hit[data-club-day="19"] { left: 12.2%; }
-    .club-cal-hit[data-club-day="20"] { left: 23.3%; }
-    .club-cal-hit[data-club-day="21"] { left: 33.5%; }
-    .club-cal-hit[data-club-day="22"] { left: 44.6%; }
-    .club-cal-hit[data-club-day="23"] { left: 57.8%; }
-    .club-cal-hit[data-club-day="24"] { left: 69.0%; }
-    .club-cal-hit[data-club-day="25"] { left: 78.7%; }
-
-    /* Only the Unisciti button is clickable */
-    .club-cta-hotspot {
-      position: absolute;
-      left: 5.5%;
-      right: 5.5%;
-      top: 73.1%;
-      height: 7.8%;
-      z-index: 3;
-      border-radius: 999px;
-      text-decoration: none;
-      background: transparent;
-      cursor: pointer;
-      animation: clubHotspotPulse 2.4s ease-in-out infinite;
-    }
-
-    .club-cta-hotspot:focus-visible {
-      outline: 2px solid #ffffff;
-      outline-offset: 3px;
-    }
-
-    @keyframes clubHotspotPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(229, 154, 35, 0); }
-      50% { box-shadow: 0 0 16px 2px rgba(229, 154, 35, 0.35); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .club-cta-hotspot { animation: none; }
-    }
-
-    .club-card {
-      border: 1px solid var(--club-gold);
-      border-radius: 12px;
-      background: #0a0a0a;
-      box-shadow:
-        0 10px 24px rgba(0, 0, 0, 0.35),
-        0 0 18px rgba(229, 154, 35, 0.1);
-      padding: 1.1rem 1.05rem 1.15rem;
-      text-align: center;
-    }
-
-    .club-brand {
-      font-family: 'Oswald', sans-serif;
-      font-size: 12px;
-      letter-spacing: 3px;
-      color: var(--club-gold);
-      margin-bottom: 0.45rem;
-    }
-
-    .club-brand .club-star {
-      font-size: 10px;
-    }
-
-    .club-headline {
-      font-family: 'Oswald', sans-serif;
-      font-size: 18px;
-      letter-spacing: 1.2px;
+    .club-day small {
+      margin-top: 0.22rem;
+      font-size: 8px;
+      letter-spacing: 0.8px;
       color: #ffffff;
-      margin-bottom: 0.35rem;
       text-transform: uppercase;
+      opacity: 0.9;
     }
 
-    .club-copy {
-      font-size: 12px;
-      line-height: 1.5;
-      color: #cfcfcf;
-      margin: 0 0 0.9rem;
+    .club-day.is-past {
+      opacity: 0.4;
+    }
+
+    .club-day.is-today {
+      color: #0a0a0a;
+      background: var(--club-gold);
+      border-color: #f0b84a;
+      box-shadow: 0 0 12px rgba(229, 154, 35, 0.45);
+    }
+
+    .club-day.is-today small {
+      color: rgba(10, 10, 10, 0.75);
+      opacity: 1;
     }
 
     .club-cta {
@@ -700,15 +673,17 @@
       width: 100%;
       text-decoration: none;
       font-family: 'Oswald', sans-serif;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 700;
-      letter-spacing: 1.3px;
+      letter-spacing: 1.4px;
       color: #0a0a0a;
       background: var(--club-gold);
+      border: none;
       border-radius: 8px;
-      padding: 0.72rem 0.85rem;
-      text-transform: uppercase;
+      padding: 0.85rem 0.9rem;
+      box-shadow: 0 0 16px rgba(229, 154, 35, 0.28);
       animation: clubCtaGlow 2.4s ease-in-out infinite;
+      text-transform: uppercase;
     }
 
     .club-cta:hover {
@@ -716,12 +691,52 @@
     }
 
     @keyframes clubCtaGlow {
-      0%, 100% { box-shadow: 0 0 12px rgba(229, 154, 35, 0.25); }
-      50% { box-shadow: 0 0 20px rgba(229, 154, 35, 0.48); }
+      0%, 100% {
+        box-shadow: 0 0 14px rgba(229, 154, 35, 0.25);
+        transform: translateY(0);
+      }
+      50% {
+        box-shadow: 0 0 22px rgba(229, 154, 35, 0.5);
+        transform: translateY(-1px);
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
       .club-cta { animation: none; }
+    }
+
+    .club-hint {
+      margin-top: 0.7rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      line-height: 1.45;
+      color: #a0a0a0;
+    }
+
+    .club-card--compact .club-headline {
+      font-size: 20px;
+      margin-bottom: 0.35rem;
+    }
+
+    .club-card--compact .club-copy {
+      margin-bottom: 0.9rem;
+      max-width: none;
+    }
+
+    .club-card--compact .club-cta {
+      font-size: 13px;
+      padding: 0.72rem 0.85rem;
+    }
+
+    @media (max-width: 380px) {
+      .club-headline { font-size: 26px; }
+      .club-tagline { font-size: 15px; }
+      .club-cd-unit strong { font-size: 18px; }
+      .club-cta {
+        font-size: 12px;
+        letter-spacing: 1px;
+        padding: 0.78rem 0.6rem;
+      }
     }
 
     /* =========================
@@ -1191,75 +1206,95 @@
     aria-label="Smash Up Club WhatsApp channel"
   >
 
-    <!-- Locandina Merry Smashmas: auto-nascosta dal 26 dic (Europe/Rome) -->
-    <div class="club-poster-wrap" id="club-xmas">
-      <div class="club-poster">
-        <img
-          src="merry-smashmas-banner.jpg"
-          alt="Merry Smashmas — Smash Up Club"
-          width="935"
-          height="1024"
-          loading="lazy"
-          decoding="async"
-        />
+    <!-- Banner Merry Smashmas: auto-nascosto dal 26 dic (Europe/Rome) -->
+    <div class="club-card" id="club-xmas">
 
-        <!-- Countdown live (copre il timer statico della grafica) -->
-        <div class="club-cd-overlay" id="club-countdown" aria-live="polite">
-          <div
-            class="club-cd-label"
-            data-en="STARTS IN"
-            data-it="INIZIA TRA"
-          >STARTS IN</div>
-          <div class="club-cd-grid" id="club-countdown-values">
-            <div class="club-cd-unit">
-              <strong data-cd="days">00</strong>
-              <span data-en="DAYS" data-it="GIORNI">DAYS</span>
-            </div>
-            <div class="club-cd-unit">
-              <strong data-cd="hours">00</strong>
-              <span data-en="HRS" data-it="ORE">HRS</span>
-            </div>
-            <div class="club-cd-unit">
-              <strong data-cd="minutes">00</strong>
-              <span data-en="MIN" data-it="MIN">MIN</span>
-            </div>
-            <div class="club-cd-unit">
-              <strong data-cd="seconds">00</strong>
-              <span data-en="SEC" data-it="SEC">SEC</span>
-            </div>
+      <div class="club-brand">SMASH UP CLUB <span class="club-star" aria-hidden="true">★</span></div>
+
+      <div class="club-headline">MERRY SMASHMAS!</div>
+
+      <div
+        class="club-dates"
+        data-en="FROM DECEMBER 19 TO 25"
+        data-it="DAL 19 AL 25 DICEMBRE"
+      >FROM DECEMBER 19 TO 25</div>
+
+      <div
+        class="club-tagline"
+        data-en="7 DAYS. 7 DEALS."
+        data-it="7 GIORNI. 7 OFFERTE."
+      >7 DAYS. 7 DEALS.</div>
+
+      <p
+        class="club-copy"
+        data-en="Every day a new exclusive promo, only on our WhatsApp channel."
+        data-it="Ogni giorno una nuova promo esclusiva, solo sul nostro canale WhatsApp."
+      >Every day a new exclusive promo, only on our WhatsApp channel.</p>
+
+      <div class="club-countdown" id="club-countdown" aria-live="polite">
+        <div
+          class="club-countdown-label"
+          data-en="STARTS IN"
+          data-it="INIZIA TRA"
+        >STARTS IN</div>
+        <div class="club-countdown-values" id="club-countdown-values">
+          <div class="club-cd-unit">
+            <strong data-cd="days">00</strong>
+            <span data-en="DAYS" data-it="GIORNI">DAYS</span>
+          </div>
+          <div class="club-cd-unit">
+            <strong data-cd="hours">00</strong>
+            <span data-en="HRS" data-it="ORE">HRS</span>
+          </div>
+          <div class="club-cd-unit">
+            <strong data-cd="minutes">00</strong>
+            <span data-en="MIN" data-it="MIN">MIN</span>
+          </div>
+          <div class="club-cd-unit">
+            <strong data-cd="seconds">00</strong>
+            <span data-en="SEC" data-it="SEC">SEC</span>
           </div>
         </div>
-
-        <div
-          class="club-live-banner"
-          id="club-today"
-          hidden
-          data-en="TODAY'S PROMO IS WAITING FOR YOU!"
-          data-it="LA PROMO DI OGGI TI ASPETTA!"
-        >TODAY'S PROMO IS WAITING FOR YOU!</div>
-
-        <span class="club-cal-hit" data-club-day="19" aria-hidden="true"></span>
-        <span class="club-cal-hit" data-club-day="20" aria-hidden="true"></span>
-        <span class="club-cal-hit" data-club-day="21" aria-hidden="true"></span>
-        <span class="club-cal-hit" data-club-day="22" aria-hidden="true"></span>
-        <span class="club-cal-hit" data-club-day="23" aria-hidden="true"></span>
-        <span class="club-cal-hit" data-club-day="24" aria-hidden="true"></span>
-        <span class="club-cal-hit" data-club-day="25" aria-hidden="true"></span>
-
-        <!-- Solo questo hotspot apre WhatsApp -->
-        <a
-          class="club-cta-hotspot"
-          data-club-cta
-          href="https://whatsapp.com/channel/0029Vb9iUfiGpLHNrzSmnT2p"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Unisciti allo Smash Up Club su WhatsApp"
-        ></a>
       </div>
+
+      <div
+        class="club-today"
+        id="club-today"
+        hidden
+        data-en="TODAY'S PROMO IS WAITING FOR YOU!"
+        data-it="LA PROMO DI OGGI TI ASPETTA!"
+      >TODAY'S PROMO IS WAITING FOR YOU!</div>
+
+      <div class="club-calendar" aria-hidden="true">
+        <div class="club-day" data-club-day="19"><strong>19</strong><small data-en="DEC" data-it="DIC">DEC</small></div>
+        <div class="club-day" data-club-day="20"><strong>20</strong><small data-en="DEC" data-it="DIC">DEC</small></div>
+        <div class="club-day" data-club-day="21"><strong>21</strong><small data-en="DEC" data-it="DIC">DEC</small></div>
+        <div class="club-day" data-club-day="22"><strong>22</strong><small data-en="DEC" data-it="DIC">DEC</small></div>
+        <div class="club-day" data-club-day="23"><strong>23</strong><small data-en="DEC" data-it="DIC">DEC</small></div>
+        <div class="club-day" data-club-day="24"><strong>24</strong><small data-en="DEC" data-it="DIC">DEC</small></div>
+        <div class="club-day" data-club-day="25"><strong>25</strong><small data-en="DEC" data-it="DIC">DEC</small></div>
+      </div>
+
+      <a
+        class="club-cta"
+        data-club-cta
+        href="https://whatsapp.com/channel/0029Vb9iUfiGpLHNrzSmnT2p"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-en="JOIN THE SMASH UP CLUB"
+        data-it="UNISCITI ALLO SMASH UP CLUB"
+      >JOIN THE SMASH UP CLUB</a>
+
+      <p
+        class="club-hint"
+        data-en="Turn on notifications so you don't miss a deal!"
+        data-it="Attiva le notifiche e non perderti nessuna offerta!"
+      >Turn on notifications so you don't miss a deal!</p>
+
     </div>
 
     <!-- Box permanente dal 26 dic (Europe/Rome) -->
-    <div class="club-card" id="club-permanent" hidden>
+    <div class="club-card club-card--compact" id="club-permanent" hidden>
 
       <div class="club-brand">SMASH UP CLUB <span class="club-star" aria-hidden="true">★</span></div>
 
@@ -2081,7 +2116,7 @@
   </script>
 
   <script src="js/config.js"></script>
-  <script src="js/smash-up-club.js?v=20261212c"></script>
+  <script src="js/smash-up-club.js?v=20261212e"></script>
 
 
 </body>

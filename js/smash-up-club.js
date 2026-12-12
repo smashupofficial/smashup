@@ -102,10 +102,14 @@
   function updateCalendar(root, modeInfo) {
     root.querySelectorAll("[data-club-day]").forEach(function (cell) {
       var day = Number(cell.getAttribute("data-club-day"));
-      cell.classList.toggle(
-        "is-today",
-        modeInfo.mode === "live" && day === modeInfo.today
-      );
+      cell.classList.remove("is-today", "is-past", "is-upcoming");
+      if (modeInfo.mode === "live") {
+        if (day === modeInfo.today) cell.classList.add("is-today");
+        else if (day < modeInfo.today) cell.classList.add("is-past");
+        else cell.classList.add("is-upcoming");
+      } else if (modeInfo.mode === "countdown") {
+        cell.classList.add("is-upcoming");
+      }
     });
   }
 
