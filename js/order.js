@@ -231,8 +231,8 @@
 
   function closedDayMessage() {
     return SmashUpLang.t(
-      "Online payment is not available today. This week only: closed Wednesday. From next week: closed Tue & Sat · open Sun, Mon, Wed, Thu, Fri · 18:30–23:00.",
-      "Oggi non è possibile pagare online. Solo questa settimana: chiuso mercoledì. Dalla prossima: chiuso mar e sab · aperto dom, lun, mer, gio, ven · 18:30–23:00."
+      "Online payment is not available today. Open Sun, Mon, Wed, Thu, Fri · 18:30–23:00. Closed Tue, Sat.",
+      "Oggi non è possibile pagare online. Aperti dom, lun, mer, gio, ven · 18:30–23:00. Chiuso mar, sab."
     );
   }
 
