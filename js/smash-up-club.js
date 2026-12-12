@@ -10,6 +10,9 @@
       year: "numeric",
       month: "2-digit",
       day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
       hourCycle: "h23"
     }).formatToParts(date);
     var map = {};
@@ -19,19 +22,56 @@
     return {
       year: Number(map.year),
       month: Number(map.month),
-      day: Number(map.day)
+      day: Number(map.day),
+      hour: Number(map.hour),
+      minute: Number(map.minute),
+      second: Number(map.second)
     };
+  }
+
+  /** UTC ms for a civil datetime in Europe/Rome */
+  function romeLocalToUtcMs(year, month, day, hour, minute, second) {
+    var utc = Date.UTC(year, month - 1, day, hour, minute, second);
+    var asRome = romeParts(new Date(utc));
+    var asUtcMs = Date.UTC(
+      asRome.year,
+      asRome.month - 1,
+      asRome.day,
+      asRome.hour,
+      asRome.minute,
+      asRome.second
+    );
+    return utc - (asUtcMs - utc);
   }
 
   function campaignMode(now) {
     var p = romeParts(now);
     if (p.month !== 12 || p.day < 1 || p.day > 25) {
-      return { mode: "permanent", today: p.day };
+      return { mode: "permanent", year: p.year, today: p.day };
     }
     if (p.day < 19) {
-      return { mode: "countdown", today: p.day };
+      return { mode: "countdown", year: p.year, today: p.day };
     }
-    return { mode: "live", today: p.day };
+    return { mode: "live", year: p.year, today: p.day };
+  }
+
+  function pad2(n) {
+    return n < 10 ? "0" + n : String(n);
+  }
+
+  function formatCountdown(ms) {
+    if (ms < 0) ms = 0;
+    var total = Math.floor(ms / 1000);
+    var days = Math.floor(total / 86400);
+    var hours = Math.floor((total % 86400) / 3600);
+    var minutes = Math.floor((total % 3600) / 60);
+    var seconds = total % 60;
+    return {
+      days: pad2(days),
+      hours: pad2(hours),
+      minutes: pad2(minutes),
+      seconds: pad2(seconds)
+    };
   }
 
   function canTrackAnalytics() {
@@ -59,9 +99,29 @@
     });
   }
 
-  function applyMode(root, modeInfo) {
+  function updateCalendar(root, modeInfo) {
+    root.querySelectorAll("[data-club-day]").forEach(function (cell) {
+      var day = Number(cell.getAttribute("data-club-day"));
+      cell.classList.toggle(
+        "is-today",
+        modeInfo.mode === "live" && day === modeInfo.today
+      );
+    });
+  }
+
+  function renderCountdown(root, left) {
+    var box = root.querySelector("#club-countdown-values");
+    if (!box) return;
+    box.querySelector("[data-cd='days']").textContent = left.days;
+    box.querySelector("[data-cd='hours']").textContent = left.hours;
+    box.querySelector("[data-cd='minutes']").textContent = left.minutes;
+    box.querySelector("[data-cd='seconds']").textContent = left.seconds;
+  }
+
+  function applyMode(root, modeInfo, now) {
     var xmas = root.querySelector("#club-xmas");
     var permanent = root.querySelector("#club-permanent");
+    var countdownEl = root.querySelector("#club-countdown");
     var todayEl = root.querySelector("#club-today");
 
     if (modeInfo.mode === "permanent") {
@@ -72,7 +132,19 @@
 
     if (xmas) xmas.hidden = false;
     if (permanent) permanent.hidden = true;
-    if (todayEl) todayEl.hidden = modeInfo.mode !== "live";
+    updateCalendar(root, modeInfo);
+
+    if (modeInfo.mode === "countdown") {
+      if (todayEl) todayEl.hidden = true;
+      if (countdownEl) countdownEl.hidden = false;
+      var startMs = romeLocalToUtcMs(modeInfo.year, 12, 19, 0, 0, 0);
+      renderCountdown(root, formatCountdown(startMs - now.getTime()));
+      return;
+    }
+
+    // Live promo days: highlight today, invite to channel
+    if (countdownEl) countdownEl.hidden = true;
+    if (todayEl) todayEl.hidden = false;
   }
 
   function init() {
@@ -82,12 +154,12 @@
     bindCta(root);
 
     function tick() {
-      applyMode(root, campaignMode(new Date()));
+      var now = new Date();
+      applyMode(root, campaignMode(now), now);
     }
 
     tick();
-    // Re-check periodically so Dec 19 / Dec 26 switch without reload
-    window.setInterval(tick, 60 * 1000);
+    window.setInterval(tick, 1000);
   }
 
   if (document.readyState === "loading") {
