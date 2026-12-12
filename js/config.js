@@ -12,6 +12,7 @@ window.SMASHUP_CONFIG = {
   mapsUrl: "https://maps.app.goo.gl/ZL71VnSxvHx5mgRY9",
   instagramUrl: "https://www.instagram.com/smashupmartina",
   whatsappUrl: "https://wa.me/393793544623",
+  whatsappChannelUrl: "https://whatsapp.com/channel/0029Vb9iUfiGpLHNrzSmnT2p",
   telegramUrl: "https://t.me/+393793544623",
   stripePublishableKey: "pk_live_51UOxxzQrZzsglNUM3Vzd99opBxypEDMojlYLzjpKoc7Iq3jKhMCBJwG5h4HDFTmYXt5CzitzY90APF97bM5unk3N0016kvP2SM"
 };
