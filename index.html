@@ -405,6 +405,18 @@
       flex-shrink: 0;
     }
 
+    .order-card-badge.is-closed {
+      color: #8a8374;
+      background: rgba(138, 131, 116, 0.08);
+      border-color: rgba(138, 131, 116, 0.35);
+    }
+
+    .order-card-badge.is-closed::before {
+      background: #8a8374;
+      box-shadow: none;
+      animation: none;
+    }
+
     @keyframes statusPulse {
       0% { box-shadow: 0 0 0 0 rgba(232, 160, 32, 0.55); }
       70% { box-shadow: 0 0 0 8px rgba(232, 160, 32, 0); }
@@ -1276,10 +1288,11 @@
   <section class="order-section" aria-label="Online orders">
     <a class="order-card" href="order.html">
       <div
-        class="order-card-badge"
-        data-en="OPEN"
-        data-it="APERTO"
-      >OPEN</div>
+        class="order-card-badge is-closed"
+        id="order-open-badge"
+        data-en="CLOSED"
+        data-it="CHIUSO"
+      >CLOSED</div>
       <div
         class="order-card-kicker"
         data-en="Pickup orders"
@@ -2275,7 +2288,35 @@
   </script>
 
   <script src="js/config.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/pickup.js"></script>
   <script src="js/smash-up-club.js?v=20261212e"></script>
+  <script>
+    (function () {
+      function updateOrderOpenBadge() {
+        var el = document.getElementById("order-open-badge");
+        if (!el || !window.SmashUpPickup) return;
+        var settings =
+          (window.SMASHUP_FALLBACK_CATALOG && window.SMASHUP_FALLBACK_CATALOG.settings) ||
+          {};
+        var open = SmashUpPickup.isOpenForOrdering(new Date(), settings);
+        if (open) {
+          el.classList.remove("is-closed");
+          el.setAttribute("data-en", "OPEN");
+          el.setAttribute("data-it", "APERTO");
+        } else {
+          el.classList.add("is-closed");
+          el.setAttribute("data-en", "CLOSED");
+          el.setAttribute("data-it", "CHIUSO");
+        }
+        var lang = document.documentElement.lang === "it" ? "it" : "en";
+        el.textContent = el.getAttribute("data-" + lang) || (open ? "OPEN" : "CLOSED");
+      }
+
+      updateOrderOpenBadge();
+      window.setInterval(updateOrderOpenBadge, 30000);
+    })();
+  </script>
 
 
 </body>

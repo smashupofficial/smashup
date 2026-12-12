@@ -106,9 +106,42 @@
     return day === 2 || day === 6;
   }
 
+  function zonedMinutes(date, timeZone) {
+    var parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: timeZone,
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23"
+    }).formatToParts(date);
+    var map = {};
+    parts.forEach(function (part) {
+      if (part.type !== "literal") map[part.type] = part.value;
+    });
+    return parseInt(map.hour, 10) * 60 + parseInt(map.minute, 10);
+  }
+
+  /** Aperto ora per ordini online (Europe/Rome + weekday_hours). */
+  function isOpenForOrdering(date, settings) {
+    var cfg = settings || {};
+    var tz = cfg.timezone || "Europe/Rome";
+    var when = date || new Date();
+    if (isClosedOrderingDay(when, tz)) return false;
+    var ymd = zonedYmd(when, tz);
+    var weekday = String(weekdayIndex(when, tz));
+    var windows = windowsForDate(ymd, weekday, cfg.weekday_hours || {});
+    if (!windows.length) return false;
+    var nowMin = zonedMinutes(when, tz);
+    return windows.some(function (windowHours) {
+      var start = toMinutes(windowHours.open);
+      var end = toMinutes(windowHours.close);
+      return nowMin >= start && nowMin <= end;
+    });
+  }
+
   global.SmashUpPickup = {
     buildSlots: buildSlots,
     weekdayIndex: weekdayIndex,
-    isClosedOrderingDay: isClosedOrderingDay
+    isClosedOrderingDay: isClosedOrderingDay,
+    isOpenForOrdering: isOpenForOrdering
   };
 })(window);
