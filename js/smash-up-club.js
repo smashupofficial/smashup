@@ -154,8 +154,14 @@
     bindCta(root);
 
     function tick() {
-      var now = new Date();
-      applyMode(root, campaignMode(now), now);
+      try {
+        var now = new Date();
+        applyMode(root, campaignMode(now), now);
+      } catch (err) {
+        if (typeof console !== "undefined" && console.warn) {
+          console.warn("Smash Up Club timer", err);
+        }
+      }
     }
 
     tick();
