@@ -150,6 +150,21 @@ window.SMASHUP_FALLBACK_CATALOG = {
       qty_label: null
     },
     {
+      id: "churros",
+      category: "desserts",
+      sort_order: 105,
+      name_en: "CHURROS",
+      name_it: "CHURROS",
+      desc_en: "Churros filled with hazelnut cream.",
+      desc_it: "Churros ripieni di crema alla nocciola.",
+      price_cents: 400,
+      requires_age: false,
+      customizable: false,
+      qty_label: "8 PCS",
+      qty_label_it: "8 PZ",
+      is_new: true
+    },
+    {
       id: "water",
       category: "drinks",
       sort_order: 110,

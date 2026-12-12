@@ -151,6 +151,21 @@ html { overflow-x: hidden; }
   letter-spacing: 1px;
 }
 
+/* Removable: delete this block + product.is_new / churros id check in order.js when promo ends */
+.badge-new {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.12rem 0.38rem;
+  font-family: "Oswald", sans-serif;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  line-height: 1;
+  vertical-align: middle;
+  color: #1a1408;
+  background: #e8c020;
+  border-radius: 2px;
+}
+
 .item-desc {
   font-size: 11px;
   color: #b0a894;

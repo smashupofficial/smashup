@@ -498,6 +498,21 @@
       border-bottom: 1px solid #33280f;
     }
 
+    /* Removable: delete this block + .badge-new spans in the menu when the promo ends */
+    .badge-new {
+      display: inline-block;
+      margin-left: 0.45rem;
+      padding: 0.12rem 0.4rem;
+      font-family: 'Oswald', sans-serif;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      line-height: 1;
+      vertical-align: middle;
+      color: #1a1408;
+      background: #e8c020;
+      border-radius: 2px;
+    }
+
     .item {
       display: flex;
       justify-content: space-between;
@@ -1335,6 +1350,60 @@
 
       <div class="item-price">
         €1.00
+      </div>
+
+    </div>
+
+
+    <!-- =========================
+         DESSERTS
+    ========================== -->
+
+    <div
+      class="category"
+      data-en="DESSERTS"
+      data-it="DOLCI"
+    >
+      DESSERTS
+    </div>
+
+
+    <!-- CHURROS -->
+    <!-- Allergeni: da verificare sulla scheda tecnica prima della vendita online -->
+
+    <div class="item">
+
+      <div class="item-info">
+
+        <div class="item-name">
+          CHURROS
+          <!-- Removable NEW badge: delete the span below when the promo ends -->
+          <span class="badge-new">NEW</span>
+        </div>
+
+        <div
+          class="item-desc"
+          data-en="Churros filled with hazelnut cream."
+          data-it="Churros ripieni di crema alla nocciola."
+        >
+          Churros filled with hazelnut cream.
+        </div>
+
+      </div>
+
+
+      <div class="item-price">
+
+        €4.00
+
+        <span
+          class="item-qty"
+          data-en="8 PCS"
+          data-it="8 PZ"
+        >
+          8 PCS
+        </span>
+
       </div>
 
     </div>

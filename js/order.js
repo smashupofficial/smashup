@@ -8,6 +8,7 @@
     { id: "sides", en: "SIDES", it: "CONTORNI" },
     { id: "chicken", en: "CHICKEN", it: "POLLO" },
     { id: "sauces", en: "SAUCES", it: "SALSE" },
+    { id: "desserts", en: "DESSERTS", it: "DOLCI" },
     { id: "drinks", en: "DRINKS", it: "BEVANDE" },
     { id: "beers", en: "BEERS", it: "BIRRE" }
   ];
@@ -26,6 +27,16 @@
 
   function modifierName(mod) {
     return SmashUpLang.getLanguage() === "it" ? mod.name_it : mod.name_en;
+  }
+
+  function qtyLabel(product) {
+    var q = product.qty_label;
+    if (!q) return "";
+    if (SmashUpLang.getLanguage() === "it") {
+      if (product.qty_label_it) return product.qty_label_it;
+      return String(q).replace(/\bPCS\b/g, "PZ");
+    }
+    return q;
   }
 
   async function loadRemoteCatalog() {
@@ -87,10 +98,19 @@
             (product.qty_label ? '<span class="item-qty"></span>' : "") +
             '<button type="button" class="add-btn"></button>' +
           "</div>";
-        row.querySelector(".item-name").textContent = productName(product);
+        var nameEl = row.querySelector(".item-name");
+        nameEl.textContent = productName(product);
+        // Removable NEW badge: drop product.is_new (catalog) and/or remove id from this check
+        if (product.is_new || product.id === "churros") {
+          var badge = document.createElement("span");
+          badge.className = "badge-new";
+          badge.textContent = "NEW";
+          nameEl.appendChild(document.createTextNode(" "));
+          nameEl.appendChild(badge);
+        }
         row.querySelector(".item-desc").textContent = productDesc(product);
         row.querySelector(".item-price").textContent = euros(product.price_cents);
-        if (product.qty_label) row.querySelector(".item-qty").textContent = product.qty_label;
+        if (product.qty_label) row.querySelector(".item-qty").textContent = qtyLabel(product);
         var addBtn = row.querySelector(".add-btn");
         addBtn.textContent = SmashUpLang.t("ADD", "AGGIUNGI");
         addBtn.addEventListener("click", function () {
