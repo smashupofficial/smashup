@@ -51,8 +51,19 @@
       return catalog;
     }
 
+    // Keep local-only products (e.g. new menu items) until they exist in Supabase
+    var remoteIds = {};
+    products.data.forEach(function (p) { remoteIds[p.id] = true; });
+    var mergedProducts = products.data.slice();
+    (catalog.products || []).forEach(function (fallbackProduct) {
+      if (!remoteIds[fallbackProduct.id]) mergedProducts.push(fallbackProduct);
+    });
+    mergedProducts.sort(function (a, b) {
+      return (a.sort_order || 0) - (b.sort_order || 0);
+    });
+
     return {
-      products: products.data,
+      products: mergedProducts,
       modifiers: modifiers.data || [],
       settings: settings.data || catalog.settings
     };
