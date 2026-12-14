@@ -174,10 +174,13 @@ html { overflow-x: hidden; }
 }
 
 .allergens {
+  font-family: "Inter", sans-serif;
   font-size: 9px;
+  font-weight: 400;
   color: #7a7468;
   margin-top: 4px;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.5px;
+  line-height: 1.4;
 }
 
 .item-actions { text-align: right; flex-shrink: 0; }
