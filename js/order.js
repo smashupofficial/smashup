@@ -51,10 +51,20 @@
       return catalog;
     }
 
-    // Keep local-only products (e.g. new menu items) until they exist in Supabase
+    // Keep local-only products (e.g. churros) + local allergens until present in Supabase
+    var fallbackById = {};
+    (catalog.products || []).forEach(function (p) { fallbackById[p.id] = p; });
     var remoteIds = {};
-    products.data.forEach(function (p) { remoteIds[p.id] = true; });
-    var mergedProducts = products.data.slice();
+    var mergedProducts = products.data.map(function (p) {
+      remoteIds[p.id] = true;
+      var fb = fallbackById[p.id];
+      if (!fb) return p;
+      var patch = {};
+      if (fb.allergens && !p.allergens) patch.allergens = fb.allergens;
+      if (fb.qty_label_it && !p.qty_label_it) patch.qty_label_it = fb.qty_label_it;
+      if (fb.is_new && !p.is_new) patch.is_new = fb.is_new;
+      return Object.keys(patch).length ? Object.assign({}, p, patch) : p;
+    });
     (catalog.products || []).forEach(function (fallbackProduct) {
       if (!remoteIds[fallbackProduct.id]) mergedProducts.push(fallbackProduct);
     });
@@ -103,6 +113,7 @@
           '<div class="item-info">' +
             '<div class="item-name"></div>' +
             '<div class="item-desc"></div>' +
+            (product.allergens ? '<div class="allergens"></div>' : "") +
           "</div>" +
           '<div class="item-actions">' +
             '<div class="item-price"></div>' +
@@ -120,6 +131,9 @@
           nameEl.appendChild(badge);
         }
         row.querySelector(".item-desc").textContent = productDesc(product);
+        if (product.allergens) {
+          row.querySelector(".allergens").textContent = "(" + product.allergens + ")";
+        }
         row.querySelector(".item-price").textContent = euros(product.price_cents);
         if (product.qty_label) row.querySelector(".item-qty").textContent = qtyLabel(product);
         var addBtn = row.querySelector(".add-btn");

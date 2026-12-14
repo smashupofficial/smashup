@@ -30,7 +30,8 @@ window.SMASHUP_FALLBACK_CATALOG = {
       price_cents: 690,
       requires_age: false,
       customizable: true,
-      qty_label: null
+      qty_label: null,
+      allergens: "1,3,7,10"
     },
     {
       id: "smash-double",
@@ -43,7 +44,8 @@ window.SMASHUP_FALLBACK_CATALOG = {
       price_cents: 990,
       requires_age: false,
       customizable: true,
-      qty_label: null
+      qty_label: null,
+      allergens: "1,3,7,10"
     },
     {
       id: "chicken-burger",
@@ -56,7 +58,8 @@ window.SMASHUP_FALLBACK_CATALOG = {
       price_cents: 790,
       requires_age: false,
       customizable: false,
-      qty_label: null
+      qty_label: null,
+      allergens: "1,3,7,10,12"
     },
     {
       id: "vegan-burger",
@@ -69,7 +72,8 @@ window.SMASHUP_FALLBACK_CATALOG = {
       price_cents: 890,
       requires_age: false,
       customizable: false,
-      qty_label: null
+      qty_label: null,
+      allergens: "1,6,12"
     },
     {
       id: "fries",
@@ -82,7 +86,8 @@ window.SMASHUP_FALLBACK_CATALOG = {
       price_cents: 300,
       requires_age: false,
       customizable: false,
-      qty_label: null
+      qty_label: null,
+      allergens: null
     },
     {
       id: "sweet-potato-fries",
@@ -95,7 +100,8 @@ window.SMASHUP_FALLBACK_CATALOG = {
       price_cents: 400,
       requires_age: false,
       customizable: false,
-      qty_label: null
+      qty_label: null,
+      allergens: null
     },
     {
       id: "nuggets",
@@ -108,7 +114,8 @@ window.SMASHUP_FALLBACK_CATALOG = {
       price_cents: 500,
       requires_age: false,
       customizable: false,
-      qty_label: "6 PCS"
+      qty_label: "6 PCS",
+      allergens: "1,9"
     },
     {
       id: "tenders",
@@ -121,7 +128,8 @@ window.SMASHUP_FALLBACK_CATALOG = {
       price_cents: 600,
       requires_age: false,
       customizable: false,
-      qty_label: "4 PCS"
+      qty_label: "4 PCS",
+      allergens: "1,3,9,10"
     },
     {
       id: "heinz",
@@ -134,7 +142,8 @@ window.SMASHUP_FALLBACK_CATALOG = {
       price_cents: 50,
       requires_age: false,
       customizable: false,
-      qty_label: null
+      qty_label: null,
+      allergens: "3,10"
     },
     {
       id: "smashup-sauce",
@@ -147,7 +156,8 @@ window.SMASHUP_FALLBACK_CATALOG = {
       price_cents: 100,
       requires_age: false,
       customizable: false,
-      qty_label: null
+      qty_label: null,
+      allergens: "1,3,10"
     },
     {
       id: "churros",
@@ -162,7 +172,8 @@ window.SMASHUP_FALLBACK_CATALOG = {
       customizable: false,
       qty_label: "8 PCS",
       qty_label_it: "8 PZ",
-      is_new: true
+      is_new: true,
+      allergens: "1,6,7,8"
     },
     {
       id: "water",
@@ -175,7 +186,8 @@ window.SMASHUP_FALLBACK_CATALOG = {
       price_cents: 100,
       requires_age: false,
       customizable: false,
-      qty_label: null
+      qty_label: null,
+      allergens: null
     },
     {
       id: "soft-drink",
@@ -188,7 +200,8 @@ window.SMASHUP_FALLBACK_CATALOG = {
       price_cents: 250,
       requires_age: false,
       customizable: false,
-      qty_label: "33CL"
+      qty_label: "33CL",
+      allergens: null
     },
     {
       id: "nastro",
@@ -201,7 +214,8 @@ window.SMASHUP_FALLBACK_CATALOG = {
       price_cents: 300,
       requires_age: true,
       customizable: false,
-      qty_label: "33CL"
+      qty_label: "33CL",
+      allergens: "1"
     },
     {
       id: "raffo",
@@ -214,7 +228,8 @@ window.SMASHUP_FALLBACK_CATALOG = {
       price_cents: 400,
       requires_age: true,
       customizable: false,
-      qty_label: "33CL"
+      qty_label: "33CL",
+      allergens: "1"
     },
     {
       id: "ichnusa",
@@ -227,7 +242,8 @@ window.SMASHUP_FALLBACK_CATALOG = {
       price_cents: 500,
       requires_age: true,
       customizable: false,
-      qty_label: "50CL"
+      qty_label: "50CL",
+      allergens: "1"
     }
   ],
   modifiers: [
