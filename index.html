@@ -2299,10 +2299,8 @@
       function updateOrderOpenBadge() {
         var el = document.getElementById("order-open-badge");
         if (!el || !window.SmashUpPickup) return;
-        var settings =
-          (window.SMASHUP_FALLBACK_CATALOG && window.SMASHUP_FALLBACK_CATALOG.settings) ||
-          {};
-        var open = SmashUpPickup.isOpenForOrdering(new Date(), settings);
+        // Aperto = giorno in cui si accettano ordini online (non solo fascia 18:30–23:00)
+        var open = !SmashUpPickup.isClosedOrderingDay(new Date(), "Europe/Rome");
         if (open) {
           el.classList.remove("is-closed");
           el.setAttribute("data-en", "OPEN");
