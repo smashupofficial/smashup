@@ -32,7 +32,7 @@ window.SMASHUP_FALLBACK_CATALOG = {
       customizable: true,
       qty_label: null,
       allergens: "1,3,7,10",
-      image: "assets/products/single.webp?v=20261218e"
+      image: "assets/products/single.webp?v=20261218f"
     },
     {
       id: "smash-double",
@@ -47,7 +47,7 @@ window.SMASHUP_FALLBACK_CATALOG = {
       customizable: true,
       qty_label: null,
       allergens: "1,3,7,10",
-      image: "assets/products/double.webp?v=20261218e"
+      image: "assets/products/double.webp?v=20261218f"
     },
     {
       id: "chicken-burger",
@@ -62,7 +62,7 @@ window.SMASHUP_FALLBACK_CATALOG = {
       customizable: false,
       qty_label: null,
       allergens: "1,3,7,10,12",
-      image: "assets/products/chicken-burger.webp?v=20261218e"
+      image: "assets/products/chicken-burger.webp?v=20261218f"
     },
     {
       id: "vegan-burger",
@@ -77,7 +77,7 @@ window.SMASHUP_FALLBACK_CATALOG = {
       customizable: false,
       qty_label: null,
       allergens: "1,6,12",
-      image: "assets/products/vegan-burger.webp?v=20261218e"
+      image: "assets/products/vegan-burger.webp?v=20261218f"
     },
     {
       id: "fries",
@@ -92,7 +92,7 @@ window.SMASHUP_FALLBACK_CATALOG = {
       customizable: false,
       qty_label: null,
       allergens: null,
-      image: "assets/products/french-fries.webp?v=20261218e"
+      image: "assets/products/french-fries.webp?v=20261218f"
     },
     {
       id: "sweet-potato-fries",
@@ -107,7 +107,7 @@ window.SMASHUP_FALLBACK_CATALOG = {
       customizable: false,
       qty_label: null,
       allergens: null,
-      image: "assets/products/sweet-potato-fries.webp?v=20261218e"
+      image: "assets/products/sweet-potato-fries.webp?v=20261218f"
     },
     {
       id: "nuggets",
@@ -136,7 +136,7 @@ window.SMASHUP_FALLBACK_CATALOG = {
       customizable: false,
       qty_label: "4 PCS",
       allergens: "1,3,9,10",
-      image: "assets/products/chicken-tenders.webp?v=20261218e"
+      image: "assets/products/chicken-tenders.webp?v=20261218f"
     },
     {
       id: "heinz",
@@ -181,7 +181,7 @@ window.SMASHUP_FALLBACK_CATALOG = {
       qty_label_it: "8 PZ",
       is_new: true,
       allergens: "1,6,7,8",
-      image: "assets/products/churros.webp?v=20261218e"
+      image: "assets/products/churros.webp?v=20261218f"
     },
     {
       id: "water",
