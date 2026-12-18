@@ -63,6 +63,7 @@
       if (fb.allergens && !p.allergens) patch.allergens = fb.allergens;
       if (fb.qty_label_it && !p.qty_label_it) patch.qty_label_it = fb.qty_label_it;
       if (fb.is_new && !p.is_new) patch.is_new = fb.is_new;
+      if (fb.image && !p.image) patch.image = fb.image;
       return Object.keys(patch).length ? Object.assign({}, p, patch) : p;
     });
     (catalog.products || []).forEach(function (fallbackProduct) {
@@ -108,13 +109,17 @@
 
       items.forEach(function (product) {
         var row = document.createElement("div");
-        row.className = "item";
+        var hasPhoto = Boolean(product.image);
+        row.className = hasPhoto ? "item has-photo" : "item";
         row.innerHTML =
           '<div class="item-info">' +
             '<div class="item-name"></div>' +
             '<div class="item-desc"></div>' +
             (product.allergens ? '<div class="allergens"></div>' : "") +
           "</div>" +
+          (hasPhoto
+            ? '<div class="item-media"><img src="' + product.image + '" alt="" width="128" height="128" loading="lazy" decoding="async"></div>'
+            : "") +
           '<div class="item-actions">' +
             '<div class="item-price"></div>' +
             (product.qty_label ? '<span class="item-qty"></span>' : "") +
@@ -133,6 +138,9 @@
         row.querySelector(".item-desc").textContent = productDesc(product);
         if (product.allergens) {
           row.querySelector(".allergens").textContent = "(" + product.allergens + ")";
+        }
+        if (hasPhoto) {
+          row.querySelector(".item-media img").alt = productName(product);
         }
         row.querySelector(".item-price").textContent = euros(product.price_cents);
         if (product.qty_label) row.querySelector(".item-qty").textContent = qtyLabel(product);

@@ -31,7 +31,8 @@ window.SMASHUP_FALLBACK_CATALOG = {
       requires_age: false,
       customizable: true,
       qty_label: null,
-      allergens: "1,3,7,10"
+      allergens: "1,3,7,10",
+      image: "assets/products/single.webp"
     },
     {
       id: "smash-double",
@@ -45,7 +46,8 @@ window.SMASHUP_FALLBACK_CATALOG = {
       requires_age: false,
       customizable: true,
       qty_label: null,
-      allergens: "1,3,7,10"
+      allergens: "1,3,7,10",
+      image: "assets/products/double.webp"
     },
     {
       id: "chicken-burger",
@@ -59,7 +61,8 @@ window.SMASHUP_FALLBACK_CATALOG = {
       requires_age: false,
       customizable: false,
       qty_label: null,
-      allergens: "1,3,7,10,12"
+      allergens: "1,3,7,10,12",
+      image: "assets/products/chicken-burger.webp"
     },
     {
       id: "vegan-burger",
@@ -73,7 +76,8 @@ window.SMASHUP_FALLBACK_CATALOG = {
       requires_age: false,
       customizable: false,
       qty_label: null,
-      allergens: "1,6,12"
+      allergens: "1,6,12",
+      image: "assets/products/vegan-burger.webp"
     },
     {
       id: "fries",
@@ -87,7 +91,8 @@ window.SMASHUP_FALLBACK_CATALOG = {
       requires_age: false,
       customizable: false,
       qty_label: null,
-      allergens: null
+      allergens: null,
+      image: "assets/products/french-fries.webp"
     },
     {
       id: "sweet-potato-fries",
@@ -101,7 +106,8 @@ window.SMASHUP_FALLBACK_CATALOG = {
       requires_age: false,
       customizable: false,
       qty_label: null,
-      allergens: null
+      allergens: null,
+      image: "assets/products/sweet-potato-fries.webp"
     },
     {
       id: "nuggets",
@@ -129,7 +135,8 @@ window.SMASHUP_FALLBACK_CATALOG = {
       requires_age: false,
       customizable: false,
       qty_label: "4 PCS",
-      allergens: "1,3,9,10"
+      allergens: "1,3,9,10",
+      image: "assets/products/chicken-tenders.webp"
     },
     {
       id: "heinz",
@@ -173,7 +180,8 @@ window.SMASHUP_FALLBACK_CATALOG = {
       qty_label: "8 PCS",
       qty_label_it: "8 PZ",
       is_new: true,
-      allergens: "1,6,7,8"
+      allergens: "1,6,7,8",
+      image: "assets/products/churros.webp"
     },
     {
       id: "water",

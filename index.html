@@ -928,6 +928,7 @@
 
     .item-info {
       flex: 1;
+      min-width: 0;
     }
 
     .item-name {
@@ -971,6 +972,12 @@
       white-space: nowrap;
     }
 
+    .item.has-photo .item-price {
+      display: block;
+      margin-top: 6px;
+      flex-shrink: 1;
+    }
+
     .item-qty {
       display: block;
 
@@ -984,6 +991,38 @@
       margin-top: 3px;
 
       letter-spacing: 0.5px;
+    }
+
+    .item.has-photo .item-qty {
+      text-align: left;
+    }
+
+    .item-media {
+      flex-shrink: 0;
+      width: 90px;
+      height: 90px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: rgba(14, 14, 14, 0.4);
+      border: 1px solid rgba(232, 160, 32, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .item-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+    }
+
+    @media (min-width: 640px) {
+      .item-media {
+        width: 110px;
+        height: 110px;
+      }
     }
 
 
@@ -1525,12 +1564,16 @@
          SINGLE
     ========================== -->
 
-    <div class="item">
+    <div class="item has-photo">
 
       <div class="item-info">
 
         <div class="item-name">
           SINGLE
+        </div>
+
+        <div class="item-price">
+          €6.90
         </div>
 
         <div
@@ -1547,9 +1590,15 @@
 
       </div>
 
-
-      <div class="item-price">
-        €6.90
+      <div class="item-media">
+        <img
+          src="assets/products/single.webp"
+          alt="SINGLE"
+          width="110"
+          height="110"
+          loading="lazy"
+          decoding="async"
+        />
       </div>
 
     </div>
@@ -1587,12 +1636,16 @@
          DOUBLE
     ========================== -->
 
-    <div class="item">
+    <div class="item has-photo">
 
       <div class="item-info">
 
         <div class="item-name">
           DOUBLE
+        </div>
+
+        <div class="item-price">
+          €9.90
         </div>
 
         <div
@@ -1609,9 +1662,15 @@
 
       </div>
 
-
-      <div class="item-price">
-        €9.90
+      <div class="item-media">
+        <img
+          src="assets/products/double.webp"
+          alt="DOUBLE"
+          width="110"
+          height="110"
+          loading="lazy"
+          decoding="async"
+        />
       </div>
 
     </div>
@@ -1649,12 +1708,16 @@
          CHICKEN BURGER
     ========================== -->
 
-    <div class="item">
+    <div class="item has-photo">
 
       <div class="item-info">
 
         <div class="item-name">
           CHICKEN BURGER
+        </div>
+
+        <div class="item-price">
+          €7.90
         </div>
 
         <div
@@ -1671,9 +1734,15 @@
 
       </div>
 
-
-      <div class="item-price">
-        €7.90
+      <div class="item-media">
+        <img
+          src="assets/products/chicken-burger.webp"
+          alt="CHICKEN BURGER"
+          width="110"
+          height="110"
+          loading="lazy"
+          decoding="async"
+        />
       </div>
 
     </div>
@@ -1683,12 +1752,16 @@
          VEGAN BURGER
     ========================== -->
 
-    <div class="item">
+    <div class="item has-photo">
 
       <div class="item-info">
 
         <div class="item-name">
           VEGAN BURGER
+        </div>
+
+        <div class="item-price">
+          €8.90
         </div>
 
         <div
@@ -1705,9 +1778,15 @@
 
       </div>
 
-
-      <div class="item-price">
-        €8.90
+      <div class="item-media">
+        <img
+          src="assets/products/vegan-burger.webp"
+          alt="VEGAN BURGER"
+          width="110"
+          height="110"
+          loading="lazy"
+          decoding="async"
+        />
       </div>
 
     </div>
@@ -1728,7 +1807,7 @@
 
     <!-- FRENCH FRIES -->
 
-    <div class="item">
+    <div class="item has-photo">
 
       <div class="item-info">
 
@@ -1740,11 +1819,21 @@
           FRENCH FRIES*
         </div>
 
+        <div class="item-price">
+          €3.00
+        </div>
+
       </div>
 
-
-      <div class="item-price">
-        €3.00
+      <div class="item-media">
+        <img
+          src="assets/products/french-fries.webp"
+          alt="FRENCH FRIES"
+          width="110"
+          height="110"
+          loading="lazy"
+          decoding="async"
+        />
       </div>
 
     </div>
@@ -1752,7 +1841,7 @@
 
     <!-- SWEET POTATO FRIES -->
 
-    <div class="item">
+    <div class="item has-photo">
 
       <div class="item-info">
 
@@ -1764,11 +1853,21 @@
           SWEET POTATO FRIES*
         </div>
 
+        <div class="item-price">
+          €4.00
+        </div>
+
       </div>
 
-
-      <div class="item-price">
-        €4.00
+      <div class="item-media">
+        <img
+          src="assets/products/sweet-potato-fries.webp"
+          alt="SWEET POTATO FRIES"
+          width="110"
+          height="110"
+          loading="lazy"
+          decoding="async"
+        />
       </div>
 
     </div>
@@ -1831,12 +1930,23 @@
 
     <!-- CHICKEN TENDERS -->
 
-    <div class="item">
+    <div class="item has-photo">
 
       <div class="item-info">
 
         <div class="item-name">
           CHICKEN TENDERS*
+        </div>
+
+        <div class="item-price">
+          €6.00
+          <span
+            class="item-qty"
+            data-en="4 PCS"
+            data-it="4 PZ"
+          >
+            4 PCS
+          </span>
         </div>
 
         <div
@@ -1853,19 +1963,15 @@
 
       </div>
 
-
-      <div class="item-price">
-
-        €6.00
-
-        <span
-          class="item-qty"
-          data-en="4 PCS"
-          data-it="4 PZ"
-        >
-          4 PCS
-        </span>
-
+      <div class="item-media">
+        <img
+          src="assets/products/chicken-tenders.webp"
+          alt="CHICKEN TENDERS"
+          width="110"
+          height="110"
+          loading="lazy"
+          decoding="async"
+        />
       </div>
 
     </div>
@@ -1947,7 +2053,7 @@
 
     <!-- CHURROS -->
 
-    <div class="item">
+    <div class="item has-photo">
 
       <div class="item-info">
 
@@ -1955,6 +2061,17 @@
           CHURROS*
           <!-- Removable NEW badge: delete the span below when the promo ends -->
           <span class="badge-new">NEW</span>
+        </div>
+
+        <div class="item-price">
+          €4.00
+          <span
+            class="item-qty"
+            data-en="8 PCS"
+            data-it="8 PZ"
+          >
+            8 PCS
+          </span>
         </div>
 
         <div
@@ -1971,19 +2088,15 @@
 
       </div>
 
-
-      <div class="item-price">
-
-        €4.00
-
-        <span
-          class="item-qty"
-          data-en="8 PCS"
-          data-it="8 PZ"
-        >
-          8 PCS
-        </span>
-
+      <div class="item-media">
+        <img
+          src="assets/products/churros.webp"
+          alt="CHURROS"
+          width="110"
+          height="110"
+          loading="lazy"
+          decoding="async"
+        />
       </div>
 
     </div>
