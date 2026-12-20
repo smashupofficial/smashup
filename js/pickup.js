@@ -53,10 +53,11 @@
     return new Date(desired + offset);
   }
 
-  /** TEMP solo 8–9/12/2026: mar aperto, mer chiuso. Poi di nuovo orari normali. */
+  /** TEMP: 8–9/12/2026 + oggi 20/12/2026 dalle 12:30. Poi di nuovo orari normali. */
   function windowsForDate(ymd, weekday, hours) {
     if (ymd === "2026-12-08") return [{ open: "18:30", close: "23:00" }];
     if (ymd === "2026-12-09") return [];
+    if (ymd === "2026-12-20") return [{ open: "12:30", close: "23:00" }];
     return hours[weekday] || [];
   }
 
