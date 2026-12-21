@@ -65,13 +65,15 @@ body { background: #101010; font-family: Inter, sans-serif; }
   position: relative;
   isolation: isolate;
   padding-block: min(3vw,1.45svh) min(5vw,2.5svh);
-  background: radial-gradient(ellipse 50% 16% at 50% 82%, #ffa72f77, transparent),
-              radial-gradient(ellipse 50% 45% at 50% 60%, #9a470939, transparent);
+  background: radial-gradient(ellipse 37% 7% at 50% 86%, #090501b3, transparent),
+              radial-gradient(ellipse 49% 20% at 46% 84%, #ffac547e, #a652242b 66%, transparent),
+              radial-gradient(ellipse 50% 45% at 44% 62%, #9a470944, transparent);
 }
 .burger-stage img {
   width: 86%;
   margin: auto;
-  filter: drop-shadow(0 8px 6px #000d);
+  filter: sepia(.13) saturate(1.09) brightness(1.035)
+          drop-shadow(0 3px 2px #0e0709d9) drop-shadow(0 9px 7px #180b04a6);
 }
 .burger-stage::before, .burger-stage::after {
   content: "";
@@ -81,7 +83,8 @@ body { background: #101010; font-family: Inter, sans-serif; }
   left: 0;
   width: 26%;
   height: 43%;
-  background: linear-gradient(130deg,#ffb300,#ffd333);
+  background: url("../assets/bolt-grain.svg"), linear-gradient(130deg, #ffb600, #ffd333);
+  background-blend-mode: multiply;
   clip-path: polygon(0 0, 76% 53%, 44% 53%, 100% 100%, 5% 47%, 33% 47%, 0 27%);
 }
 .burger-stage::after { left: auto; right: 0; transform: scaleX(-1); top: -4%; }

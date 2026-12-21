@@ -2548,11 +2548,12 @@
   <script src="js/smash-up-club.js?v=20261212e"></script>
   <script>
     (function () {
+      var pickupSettings = window.SMASHUP_FALLBACK_CATALOG.settings;
+
       function updateOrderOpenBadge() {
         var el = document.getElementById("order-open-badge");
         if (!el || !window.SmashUpPickup) return;
-        // Aperto = giorno in cui si accettano ordini online (non solo fascia 18:30–23:00)
-        var open = !SmashUpPickup.isClosedOrderingDay(new Date(), "Europe/Rome");
+        var open = SmashUpPickup.isOpenForOrdering(new Date(), pickupSettings);
         if (open) {
           el.classList.remove("is-closed");
           el.setAttribute("data-en", "OPEN");
@@ -2568,6 +2569,7 @@
 
       updateOrderOpenBadge();
       window.setInterval(updateOrderOpenBadge, 30000);
+      window.addEventListener("pageshow", updateOrderOpenBadge);
     })();
   </script>
 
