@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Pagine private / operative
+Disallow: /staff.html
+Disallow: /order-success.html
+
+Sitemap: https://smashupburgers.it/sitemap.xml

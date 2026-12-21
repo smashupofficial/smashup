@@ -16,18 +16,118 @@
 </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d0d0d" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="googlebot" content="index, follow" />
 
-  <title>SmashUp — Smash Burgers</title>
+  <title>SmashUp Burgers Martina Franca | Smash Burger Valle d'Itria</title>
 
   <meta
     name="description"
-    content="SmashUp Smash Burgers — Menu and contacts"
+    content="SmashUp Burgers a Martina Franca: smash burger, hamburger e ordini online asporto. Hamburgeria nella Valle d'Itria — menu, contatti e ritiro."
   />
+  <meta
+    name="geo.region"
+    content="IT-TA"
+  />
+  <meta
+    name="geo.placename"
+    content="Martina Franca"
+  />
+
+  <link rel="canonical" href="https://smashupburgers.it/" />
+  <link rel="alternate" hreflang="it" href="https://smashupburgers.it/" />
+  <link rel="alternate" hreflang="en" href="https://smashupburgers.it/" />
+  <link rel="alternate" hreflang="x-default" href="https://smashupburgers.it/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SmashUp Burgers" />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:url" content="https://smashupburgers.it/" />
+  <meta property="og:title" content="SmashUp Burgers Martina Franca | Smash Burger Valle d'Itria" />
+  <meta
+    property="og:description"
+    content="Smash burger e hamburgeria a Martina Franca. Menu, contatti e ordini online asporto — SmashUp nella Valle d'Itria."
+  />
+  <meta property="og:image" content="https://smashupburgers.it/icon-512.png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="SmashUp Burgers Martina Franca" />
+  <meta
+    name="twitter:description"
+    content="Smash burger e hamburgeria a Martina Franca, Valle d'Itria. Menu e ordini online."
+  />
+  <meta name="twitter:image" content="https://smashupburgers.it/icon-512.png" />
 
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "@id": "https://smashupburgers.it/#restaurant",
+    "name": "SmashUp",
+    "alternateName": ["SmashUp Burgers", "SmashUpBurgers", "SmashUp Martina Franca"],
+    "description": "Smash burger e hamburgeria a Martina Franca, Valle d'Itria. Menu, contatti e ordini online asporto.",
+    "url": "https://smashupburgers.it/",
+    "telephone": "+39 379 354 4623",
+    "email": "info@smashupburgers.it",
+    "image": "https://smashupburgers.it/icon-512.png",
+    "logo": "https://smashupburgers.it/icon-512.png",
+    "servesCuisine": ["Burger", "Smash Burger", "American"],
+    "priceRange": "€€",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Martina Franca",
+      "addressRegion": "TA",
+      "postalCode": "74015",
+      "addressCountry": "IT"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 40.7030736,
+      "longitude": 17.3383892
+    },
+    "hasMap": "https://maps.app.goo.gl/ZL71VnSxvHx5mgRY9",
+    "sameAs": [
+      "https://www.instagram.com/smashupmartina",
+      "https://maps.app.goo.gl/ZL71VnSxvHx5mgRY9",
+      "https://wa.me/393793544623"
+    ],
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Sunday", "Monday", "Wednesday", "Thursday", "Friday"],
+        "opens": "18:30",
+        "closes": "23:00"
+      }
+    ],
+    "acceptsReservations": false,
+    "potentialAction": {
+      "@type": "OrderAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://smashupburgers.it/order.html",
+        "inLanguage": ["it", "en"],
+        "actionPlatform": [
+          "http://schema.org/DesktopWebPlatform",
+          "http://schema.org/MobileWebPlatform"
+        ]
+      },
+      "deliveryMethod": "http://purl.org/goodrelations/v1#DeliveryModePickUp"
+    }
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1129,6 +1229,19 @@
 
     footer span {
       color: #e8a020;
+    }
+
+    .seo-local {
+      max-width: 520px;
+      margin: 0.85rem auto 0;
+      padding: 0 1rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.2px;
+      line-height: 1.55;
+      color: #5a564c;
+      text-align: center;
     }
 
 
@@ -2339,6 +2452,14 @@
     <span>⚡</span>
 
     SMASHUP · SMASH BURGERS
+
+    <p
+      class="seo-local"
+      data-en="SmashUp Burgers in Martina Franca (Valle d'Itria): smash burgers and hamburgers, takeaway menu and online pickup orders."
+      data-it="SmashUp Burgers a Martina Franca (Valle d'Itria): smash burger e hamburger, menu asporto e ordini online."
+    >
+      SmashUp Burgers in Martina Franca (Valle d'Itria): smash burgers and hamburgers, takeaway menu and online pickup orders.
+    </p>
 
   </footer>
 
