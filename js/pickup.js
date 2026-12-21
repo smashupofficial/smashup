@@ -121,15 +121,21 @@
     return parseInt(map.hour, 10) * 60 + parseInt(map.minute, 10);
   }
 
-  /** Aperto ora per ordini online (Europe/Rome + weekday_hours). */
-  function isOpenForOrdering(date, settings) {
+  function hoursForDay(date, settings) {
     var cfg = settings || {};
     var tz = cfg.timezone || "Europe/Rome";
     var when = date || new Date();
-    if (isClosedOrderingDay(when, tz)) return false;
+    if (isClosedOrderingDay(when, tz)) return [];
     var ymd = zonedYmd(when, tz);
     var weekday = String(weekdayIndex(when, tz));
-    var windows = windowsForDate(ymd, weekday, cfg.weekday_hours || {});
+    return windowsForDate(ymd, weekday, cfg.weekday_hours || {});
+  }
+
+  /** Aperto ora per ordini online (Europe/Rome + weekday_hours). */
+  function isOpenForOrdering(date, settings) {
+    var when = date || new Date();
+    var tz = (settings && settings.timezone) || "Europe/Rome";
+    var windows = hoursForDay(when, settings);
     if (!windows.length) return false;
     var nowMin = zonedMinutes(when, tz);
     return windows.some(function (windowHours) {
@@ -140,6 +146,7 @@
   }
 
   global.SmashUpPickup = {
+    hoursForDay: hoursForDay,
     buildSlots: buildSlots,
     weekdayIndex: weekdayIndex,
     isClosedOrderingDay: isClosedOrderingDay,
