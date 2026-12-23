@@ -74,22 +74,13 @@
     };
   }
 
-  function canTrackAnalytics() {
-    if (typeof window.gtag !== "function") return false;
-    if (window.SmashUpConsent && window.SmashUpConsent.analytics === false) {
-      return false;
-    }
-    if (window.__smashupAnalyticsConsent === false) return false;
-    return true;
-  }
-
   function trackClubClick() {
-    if (!canTrackAnalytics()) return;
-    window.gtag("event", "whatsapp_club_click", {
+    if (!window.SmashUpAnalytics) return;
+    void window.SmashUpAnalytics.track("whatsapp_club_click", {
       event_category: "engagement",
       event_label: "smash_up_club",
       transport_type: "beacon"
-    });
+    }).catch(() => {});
   }
 
   function bindCta(root) {

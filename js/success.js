@@ -34,6 +34,7 @@
         "Mostra questo numero al ritiro."
       );
       SmashUpCart.clear();
+      document.dispatchEvent(new Event("smashup:order-confirmed"));
       return;
     }
     tries += 1;

@@ -1,19 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-MH61ZCXM0J"></script>
-
-<script>
-  window.dataLayer = window.dataLayer || [];
-
-  function gtag(){
-    dataLayer.push(arguments);
-  }
-
-  gtag('js', new Date());
-  gtag('config', 'G-MH61ZCXM0J');
-</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0d0d0d" />
@@ -142,6 +129,7 @@
     if (location.hash === "#menu") location.replace("menu.html");
   </script>
   <link rel="stylesheet" href="css/home.css?v=home2" />
+  <link rel="stylesheet" href="css/cookie-banner.css" />
 </head>
 
 
@@ -176,7 +164,7 @@
           <small data-it="Burger, contorni e dolci" data-en="Burgers, sides and desserts">Burger, contorni e dolci</small></span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>
       </a>
-      <a class="action delivery" href="https://www.justeat.it/restaurants-smashup-martina-franca/menu" target="_blank" rel="noopener noreferrer">
+      <a class="action delivery" data-analytics="just-eat" href="https://www.justeat.it/restaurants-smashup-martina-franca/menu" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 62 48" aria-hidden="true"><circle cx="16" cy="38" r="6"/><circle cx="51" cy="38" r="6"/><path d="M3 18h10M1 24h7M6 36a12 12 0 0 1 24 0h8c8-4 7-11 4-20l-3-7h-6m8 5c-8 0-8-8 0-8h4v8Zm4 0 7 15m-13 9a12 12 0 0 1 21-7M16 24v-5h13l2 5H16zm14 12H20"/></svg>
         <span><strong data-it="CONSEGNA A DOMICILIO" data-en="HOME DELIVERY">CONSEGNA A DOMICILIO</strong>
           <small data-it="Ordina su Just Eat" data-en="Order on Just Eat">Ordina su Just Eat</small></span>
@@ -224,5 +212,7 @@
   <script src="js/catalog.js"></script>
   <script src="js/pickup.js?v=home1"></script>
   <script src="js/home.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/cookie-banner.js"></script>
 </body>
 </html>

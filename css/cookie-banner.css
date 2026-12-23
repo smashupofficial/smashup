@@ -1,0 +1,84 @@
+.cookie-dock {
+  color: #f5efe2;
+  font: 400 .875rem/1.45 Inter, system-ui, sans-serif;
+  text-align: center;
+  padding: .5rem 1rem max(.7rem, env(safe-area-inset-bottom));
+}
+.cookie-dock [hidden] { display: none !important; }
+.cookie-dock button { font: inherit; cursor: pointer; }
+.cookie-preferences {
+  color: #ddc382;
+  background: #121212;
+  border: 0;
+  border-radius: 6px;
+  padding: .65rem .8rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.cookie-panel {
+  position: fixed;
+  z-index: 15;
+  inset: auto max(.5rem, env(safe-area-inset-right)) max(.5rem, env(safe-area-inset-bottom)) auto;
+  width: min(390px, calc(100% - 1rem));
+  max-height: min(620px, calc(100dvh - 2rem));
+  overflow: auto;
+  box-sizing: border-box;
+  background: #141414;
+  border: 1px solid #aa8435;
+  border-radius: 13px;
+  box-shadow: 0 10px 32px #000b;
+  padding: .95rem;
+  text-align: left;
+}
+.cookie-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem;
+}
+.cookie-panel h2 {
+  color: #ffcb36;
+  margin: 0;
+  font: 600 1.15rem/1.2 Oswald, system-ui, sans-serif;
+}
+.cookie-panel p { margin: .55rem 0 .25rem; }
+.cookie-info { color: #ffd269; }
+.cookie-close {
+  background: transparent;
+  color: #ffd269;
+  padding: .35rem;
+  border: 0;
+}
+.cookie-actions {
+  margin-top: .75rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .45rem;
+}
+.cookie-actions button {
+  color: #ffe192;
+  background: #23201a;
+  border: 1px solid #aa8435;
+  border-radius: 7px;
+  padding: .55rem .275rem;
+  min-height: 44px;
+}
+.cookie-options {
+  display: grid;
+  gap: .35rem;
+  margin-top: .65rem;
+}
+.cookie-options label {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .35rem 0;
+}
+.cookie-options input {
+  flex: none;
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  accent-color: #ffcb36;
+}
+.cookie-options small { display: block; color: #e3dbc9; font-size: .79rem; }
+.cookie-dock :focus-visible { outline: 2px solid #ffcc32; outline-offset: 3px; }
