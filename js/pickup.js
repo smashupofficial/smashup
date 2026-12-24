@@ -53,11 +53,12 @@
     return new Date(desired + offset);
   }
 
-  /** TEMP: 8–9/12/2026 + oggi 20/12/2026 dalle 12:30. Poi di nuovo orari normali. */
+  /** Eccezioni per data locale; negli altri giorni valgono gli orari settimanali. */
   function windowsForDate(ymd, weekday, hours) {
     if (ymd === "2026-12-08") return [{ open: "18:30", close: "23:00" }];
     if (ymd === "2026-12-09") return [];
     if (ymd === "2026-12-20") return [{ open: "12:30", close: "23:00" }];
+    if (ymd === "2026-12-24") return [{ open: "13:00", close: "17:00" }];
     return hours[weekday] || [];
   }
 
@@ -152,4 +153,17 @@
     isClosedOrderingDay: isClosedOrderingDay,
     isOpenForOrdering: isOpenForOrdering
   };
+
+  var specialHours = global.document && global.document.querySelector("[data-pickup-special-date]");
+  if (specialHours) {
+    var regularHours = specialHours.parentElement.querySelector("[data-pickup-regular-hours]");
+    function refreshSchedule() {
+      var isSpecialDate = zonedYmd(new Date(), "Europe/Rome") === specialHours.dataset.pickupSpecialDate;
+      specialHours.hidden = !isSpecialDate;
+      if (regularHours) regularHours.hidden = isSpecialDate;
+    }
+    refreshSchedule();
+    global.setInterval(refreshSchedule, 30000);
+    global.addEventListener("pageshow", refreshSchedule);
+  }
 })(window);
