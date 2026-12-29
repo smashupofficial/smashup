@@ -55,7 +55,7 @@
 
   /** Eccezioni per data locale; negli altri giorni valgono gli orari settimanali. */
   function windowsForDate(ymd, weekday, hours) {
-    if (ymd === "2026-12-08") return [{ open: "18:30", close: "23:00" }];
+    if (ymd === "2026-12-08" || ymd === "2026-12-29") return [{ open: "18:30", close: "23:00" }];
     if (ymd === "2026-12-09") return [];
     if (ymd === "2026-12-20") return [{ open: "12:30", close: "23:00" }];
     if (ymd === "2026-12-24") return [{ open: "13:00", close: "17:00" }];
@@ -97,12 +97,12 @@
     return slots;
   }
 
-  /** Orari normali: mar/sab chiusi. TEMP 8/12 aperto, 9/12 (mer) chiuso. */
+  /** Mar/sab chiusi salvo eccezioni per data locale. */
   function isClosedOrderingDay(date, timeZone) {
     var tz = timeZone || "Europe/Rome";
     var when = date || new Date();
     var ymd = zonedYmd(when, tz);
-    if (ymd === "2026-12-08") return false;
+    if (ymd === "2026-12-08" || ymd === "2026-12-29") return false;
     if (ymd === "2026-12-09") return true;
     var day = weekdayIndex(when, tz);
     return day === 2 || day === 6;
