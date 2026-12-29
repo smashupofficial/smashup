@@ -62,12 +62,12 @@
     return hours[weekday] || [];
   }
 
-  function buildSlots(settings, daysAhead) {
+  function buildSlots(settings, daysAhead, referenceDate) {
     var timeZone = settings.timezone || "Europe/Rome";
     var slotMinutes = settings.slot_minutes || 15;
     var lead = settings.lead_minutes || 20;
     var hours = settings.weekday_hours || {};
-    var now = new Date();
+    var now = referenceDate || new Date();
     var minTime = new Date(now.getTime() + lead * 60 * 1000);
     var slots = [];
     var day;
@@ -108,20 +108,6 @@
     return day === 2 || day === 6;
   }
 
-  function zonedMinutes(date, timeZone) {
-    var parts = new Intl.DateTimeFormat("en-GB", {
-      timeZone: timeZone,
-      hour: "2-digit",
-      minute: "2-digit",
-      hourCycle: "h23"
-    }).formatToParts(date);
-    var map = {};
-    parts.forEach(function (part) {
-      if (part.type !== "literal") map[part.type] = part.value;
-    });
-    return parseInt(map.hour, 10) * 60 + parseInt(map.minute, 10);
-  }
-
   function hoursForDay(date, settings) {
     var cfg = settings || {};
     var tz = cfg.timezone || "Europe/Rome";
@@ -132,18 +118,11 @@
     return windowsForDate(ymd, weekday, cfg.weekday_hours || {});
   }
 
-  /** Aperto ora per ordini online (Europe/Rome + weekday_hours). */
+  /** Home e menù: aperto se è prenotabile almeno un ritiro per oggi. */
   function isOpenForOrdering(date, settings) {
     var when = date || new Date();
-    var tz = (settings && settings.timezone) || "Europe/Rome";
-    var windows = hoursForDay(when, settings);
-    if (!windows.length) return false;
-    var nowMin = zonedMinutes(when, tz);
-    return windows.some(function (windowHours) {
-      var start = toMinutes(windowHours.open);
-      var end = toMinutes(windowHours.close);
-      return nowMin >= start && nowMin <= end;
-    });
+    var cfg = settings || {};
+    return !isClosedOrderingDay(when, cfg.timezone) && buildSlots(cfg, 1, when).length > 0;
   }
 
   global.SmashUpPickup = {
