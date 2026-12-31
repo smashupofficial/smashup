@@ -4,6 +4,9 @@
   const badge = document.getElementById("order-open-badge");
   const todayHours = document.getElementById("today-hours");
   const week = document.getElementById("pickup-week");
+  const actions = Array.from(document.querySelectorAll(".action.pickup, .action.delivery"), link => ({
+    link, href: link.getAttribute("href"), subtitle: link.querySelector("small")
+  }));
 
   function refreshHours() {
     const now = new Date();
@@ -16,6 +19,17 @@
 
     // Anchor at midday to avoid repeating or skipping a date across clock changes.
     const date = new Intl.DateTimeFormat("sv-SE", { timeZone }).format(now);
+    for (const { link, href, subtitle } of actions) {
+      if (date === "2026-12-31") {
+        link.removeAttribute("href");
+        link.setAttribute("aria-disabled", "true");
+        subtitle.textContent = en ? "Closed today · December 31" : "Chiuso oggi · 31 dicembre";
+      } else if (link.hasAttribute("aria-disabled")) {
+        link.setAttribute("href", href);
+        link.removeAttribute("aria-disabled");
+        subtitle.textContent = subtitle.dataset[en ? "en" : "it"];
+      }
+    }
     const cursor = new Date(date + "T12:00:00Z");
     const label = new Intl.DateTimeFormat(en ? "en-GB" : "it-IT", {
       timeZone, weekday: "long", day: "numeric", month: "short"
