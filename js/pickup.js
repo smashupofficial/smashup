@@ -55,7 +55,7 @@
 
   /** Eccezioni per data locale; negli altri giorni valgono gli orari settimanali. */
   function windowsForDate(ymd, weekday, hours) {
-    if (ymd === "2026-12-08" || ymd === "2026-12-29") return [{ open: "18:30", close: "23:00" }];
+    if (ymd === "2026-12-08" || ymd === "2026-12-29" || ymd === "2027-01-02") return [{ open: "18:30", close: "23:00" }];
     if (ymd === "2026-12-09" || ymd === "2026-12-31") return [];
     if (ymd === "2026-12-20") return [{ open: "12:30", close: "23:00" }];
     if (ymd === "2026-12-24") return [{ open: "13:00", close: "17:00" }];
@@ -102,7 +102,7 @@
     var tz = timeZone || "Europe/Rome";
     var when = date || new Date();
     var ymd = zonedYmd(when, tz);
-    if (ymd === "2026-12-08" || ymd === "2026-12-29") return false;
+    if (ymd === "2026-12-08" || ymd === "2026-12-29" || ymd === "2027-01-02") return false;
     if (ymd === "2026-12-09" || ymd === "2026-12-31") return true;
     var day = weekdayIndex(when, tz);
     return day === 2 || day === 6;
